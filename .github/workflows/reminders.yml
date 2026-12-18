@@ -1,0 +1,32 @@
+name: Reminders
+
+on:
+  schedule:
+    # GitHub cron runs in UTC. IST = UTC + 5:30. GitHub can delay scheduled runs by a few minutes.
+    - cron: '19 13 * * *'      # gym check-in, 6:49 PM IST
+    - cron: '30 2-16/2 * * *'  # water, every 2 h from 8:00 AM to 10:00 PM IST
+  workflow_dispatch:           # "Run workflow" button for testing
+    inputs:
+      mode:
+        description: Which notification to send
+        type: choice
+        options: [checkin, water]
+        default: water
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Send notification
+        run: node scripts/notify.mjs
+        env:
+          MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event.schedule == '19 13 * * *' && 'checkin' || 'water') }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          APP_URL: ${{ vars.APP_URL }}

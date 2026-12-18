@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1f2124">
+<title>Gym log</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f4f0,#121314);--card:light-dark(#ffffff,#1c1e20);--ink:light-dark(#17181a,#eeeeea);--mute:light-dark(#6a6c70,#9a9ca0);--line:light-dark(#dddcd6,#2e3134);--iron:light-dark(#1f2124,#0b0c0d);--red:#e1352a;--blue:light-dark(#1f6fd6,#5aa2ff)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Oswald,Impact,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:24px;margin-bottom:12px}
+button,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+section{padding:24px 0}
+.muted{color:var(--mute);font-size:14px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{background:var(--iron);color:#f2f1ec;padding:28px 0 26px}
+.hero .muted{color:#a9aaa6}
+.hero h1{font-size:clamp(34px,7vw,50px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.top button{background:transparent;color:#a9aaa6;border-color:#3a3d42;min-height:36px;font-size:14px}
+.status{margin-top:18px;border-radius:16px;padding:20px;background:#2a2d31;border-left:8px solid #555}
+.status.done{border-left-color:var(--red)}
+.status.rest{border-left-color:#8b8e93}
+.status .big{font-size:clamp(28px,6vw,40px);margin:4px 0 8px}
+.status ul{margin:8px 0 0;padding-left:18px;color:#d6d5d0}
+.status button{background:var(--red);border:0;color:#fff;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.stat{background:#2a2d31;border-radius:12px;padding:12px}
+.stat b{display:block;font-family:Oswald,sans-serif;font-size:30px;line-height:1.1}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px}
+.day{text-align:center;font-size:13px;color:#a9aaa6}
+.dot{width:100%;aspect-ratio:1;max-width:40px;margin:4px auto 0;border-radius:50%;border:2px solid #4a4d52}
+.dot.w{background:var(--red);border-color:var(--red)}
+.dot.r{background:#6b6e73;border-color:#6b6e73}
+.dot.t{box-shadow:0 0 0 3px #f2f1ec}
+
+.login{max-width:420px}
+.login .fld{margin:12px 0}
+.login label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+
+.water{background:light-dark(#e6f0fc,#132235)}
+.wbar{height:18px;border-radius:9px;background:light-dark(#c9dcf5,#1f3550);overflow:hidden;margin:10px 0}
+.wbar i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+.wnum{font-family:Oswald,sans-serif;font-size:44px;font-weight:700;color:var(--blue);line-height:1}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.wbtn{background:var(--blue);color:#fff;border:0}
+.goal{display:flex;gap:8px;align-items:center;margin-top:10px}
+.goal input{width:110px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.ex,.exh{display:grid;grid-template-columns:minmax(0,3fr) repeat(3,minmax(0,1fr)) 44px;gap:6px;align-items:center}
+.ex{margin-bottom:8px}
+.ex input{padding:8px}
+.exh{font-size:13px;color:var(--mute);margin-bottom:4px}
+.del{padding:0;width:44px;color:var(--mute)}
+.fld{margin:14px 0}
+.fld label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+.save{background:var(--red);color:#fff;border:0;flex:1 1 200px}
+.datebar{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.datebar input{width:auto}
+.msg{min-height:22px;font-size:14px;margin-top:8px}
+
+.hist{list-style:none;margin:0;padding:0}
+.hist li{border-top:1px solid var(--line);padding:12px 0;display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.hd{flex:none;width:64px;font-family:Oswald,sans-serif;font-size:15px;line-height:1.2}
+.hd small{display:block;color:var(--mute);font-family:Inter,sans-serif;font-size:13px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--red);color:#fff;margin-right:6px}
+.tag.rest{background:#8b8e93}
+.hx{font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <div class="wrap">
+  <div class="top"><div class="muted" id="today-label"></div><button id="signout" hidden>Sign out</button></div>
+  <h1>Gym log</h1>
+  <div id="dash" hidden>
+   <div class="status" id="status"><div class="muted">Loading your log…</div></div>
+   <div class="week" id="week"></div>
+   <div class="stats">
+    <div class="stat"><b id="s-streak">–</b><span class="muted">day streak</span></div>
+    <div class="stat"><b id="s-week">–</b><span class="muted">workouts this week</span></div>
+    <div class="stat"><b id="s-month">–</b><span class="muted">this month</span></div>
+   </div>
+  </div>
+  <p class="muted" id="note" hidden></p>
+ </div>
+</header>
+
+<section id="login-sec" hidden>
+ <form class="wrap login" id="login-form">
+  <h2>Sign in</h2>
+  <p class="muted">Use the account you created in your Supabase project.</p>
+  <div class="fld"><label for="l-email">Email</label><input id="l-email" type="email" autocomplete="username" required></div>
+  <div class="fld"><label for="l-pass">Password</label><input id="l-pass" type="password" autocomplete="current-password" required></div>
+  <button class="save" type="submit" style="width:100%">Sign in</button>
+  <div class="msg" id="l-msg" role="status"></div>
+ </form>
+</section>
+
+<div id="app" hidden>
+<section class="water">
+ <div class="wrap">
+  <h2>Water today</h2>
+  <div class="row" style="justify-content:space-between">
+   <div><span class="wnum" id="w-num">0</span> <span class="muted" id="w-goal">/ 3000 ml</span></div>
+   <span class="muted" id="w-left"></span>
+  </div>
+  <div class="wbar"><i id="w-bar"></i></div>
+  <div class="row">
+   <button class="wbtn" id="w-250">+ 250 ml</button>
+   <button class="wbtn" id="w-500">+ 500 ml</button>
+   <button id="w-minus">− 250</button>
+  </div>
+  <div class="goal"><label class="muted" for="w-goal-in">Daily goal (ml)</label><input id="w-goal-in" type="number" inputmode="numeric" min="500" step="250"><button id="w-goal-save">Set</button></div>
+ </div>
+</section>
+
+<section id="log-sec">
+ <div class="wrap">
+  <h2 id="form-title">Log today's workout</h2>
+  <div class="datebar"><label class="muted" for="f-date">Day</label><input type="date" id="f-date"><button id="f-today">Today</button></div>
+  <div class="chips" id="chips"></div>
+  <div class="exh"><span>Exercise</span><span>Sets</span><span>Reps</span><span>kg</span><span></span></div>
+  <div id="exs"></div>
+  <datalist id="ex-names"></datalist>
+  <button id="add-ex">+ Add exercise</button>
+  <div class="fld"><label for="f-dur">Duration (minutes)</label><input id="f-dur" type="number" inputmode="numeric" min="0" style="max-width:160px"></div>
+  <div class="fld"><label for="f-notes">Notes</label><textarea id="f-notes" rows="2" placeholder="How it felt, PRs, anything to remember"></textarea></div>
+  <div class="row"><button class="save" id="save">Save workout</button><button id="clear">Clear this day</button></div>
+  <div class="msg" id="msg" role="status"></div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>History</h2>
+  <p class="muted" id="hist-empty">No workouts logged yet. Your first one will show up here.</p>
+  <ul class="hist" id="hist"></ul>
+ </div>
+</section>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
