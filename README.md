@@ -37,7 +37,7 @@ Everything here fits in the free tiers.
 ## 3. ntfy on your Pixel
 
 1. Install **ntfy** from the Play Store.
-2. Tap **+**, then subscribe to a long, random topic name, e.g. `gymlog-7f3k9q2xw8`.
+2. Tap **+**, then subscribe to a long, random topic name, e.g. `gymlog-7f3k9q323dsf23`.
    Anyone who knows the topic name can read its messages, so keep it hard to guess.
 
 ## 4. Repo secrets for the reminders
