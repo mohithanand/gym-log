@@ -34,7 +34,7 @@ Everything here fits in the free tiers.
 2. In the repo, go to **Settings → Pages → Build and deployment**. Choose **Deploy from a branch**, then **main** and **/ (root)**, and save.
 3. After a minute the app is live at `https://<you>.github.io/gym-log/`.
 
-## 3. ntfy on your Pixel
+## 3. ntfy on your Phone
 
 1. Install **ntfy** from the Play Store.
 2. Tap **+**, then subscribe to a long, random topic name, e.g. `gymlog-7f3k9q323dsf23`.
